@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Bảng kỷ yếu lớp 53 thành viên</title>
+<style>
+:root{--ink:#503b4a;--red:#e85b63;--green:#35a66a}*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff4f6,#f5efff);font-family:Arial,sans-serif;color:var(--ink)}header{text-align:center;padding:22px 14px 12px}h1{margin:0 0 7px;font: bold clamp(26px,4vw,42px) Georgia,serif;color:#9b5577}header p{margin:0;color:#806a78}main{max-width:1550px;margin:auto;padding:12px 16px 32px}.toolbar,.counts{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.pill{background:white;border:1px solid #f0d5e1;border-radius:999px;padding:8px 13px;font-size:13px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}.red{background:var(--red)}.green{background:var(--green)}.counts{background:#fff9fc;border:1px solid #efd9e3;border-radius:16px;padding:12px}.count-control{display:flex;align-items:center;gap:6px;font-size:13px}.count-control input{width:62px;padding:8px;border:1px solid #e6cfda;border-radius:9px;font-size:14px}.action{border:0;border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:bold;background:#9c5e7d;color:white}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.7fr) minmax(0,1fr) 260px;gap:13px;align-items:start}.panel{background:#ffffffdf;border:1px solid #efd9e3;border-radius:20px;padding:14px;box-shadow:0 8px 24px #87516a12;min-width:0}.panel h2{text-align:center;font: bold 19px Georgia,serif;color:#a35d7e;margin:0 0 5px}.sub{text-align:center;color:#9a8490;font-size:12px;margin:0 0 12px}.board{min-height:250px;border:2px dashed transparent;border-radius:15px;padding:5px;transition:.15s}.board.dragover{border-color:#c8799c;background:#fff0f6}.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 7px}.center-panel{background:linear-gradient(160deg,#fff9fb,#f5f0ff)}.center-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px;padding:10px 2px}.slot{border:0;background:transparent;padding:0;cursor:grab;min-width:0;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;touch-action:pan-y}.slot:active{cursor:grabbing}.avatar{width:clamp(42px,5.2vw,66px);aspect-ratio:1;border-radius:50%;border:3px solid var(--red);background:#fff0f0;display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 7px #0001}.avatar img{width:100%;height:100%;object-fit:cover}.slot.filled .avatar{border-color:var(--green);background:#e9f8ef}.slot-name{font-size:11px;text-align:center;overflow-wrap:anywhere;min-height:13px}.slot-number{font-size:10px;color:#aa96a0}.center-slots .avatar{width:clamp(55px,6.5vw,80px)}.upload-panel{position:sticky;top:10px}.upload-panel h2{text-align:left}.upload-panel p{font-size:13px;line-height:1.45;color:#806d79}.drop{display:block;border:2px dashed #e5b7cb;background:#fff8fb;border-radius:15px;padding:16px 10px;text-align:center;cursor:pointer;color:#9c6380;font-size:13px}.preview{width:100%;aspect-ratio:1;border-radius:13px;object-fit:cover;background:#f7edf2;display:none;margin:10px 0}label.field{display:block;font-size:12px;font-weight:bold;margin:12px 0 5px}input[type=text],select{width:100%;padding:10px;border:1px solid #e6cfda;border-radius:10px;background:white;color:var(--ink);font-size:13px}.actions{display:flex;gap:8px;margin-top:12px}.clear{background:#f7e9ef;color:#87536b}.status{font-size:12px;color:#8b7180;margin-top:10px;min-height:30px;line-height:1.4}.progress{height:8px;background:#f4e5ec;border-radius:99px;overflow:hidden;margin-top:8px}.progress>div{height:100%;width:0;background:var(--green)}.hint{text-align:center;color:#967f8b;font-size:12px;margin:16px 0 0}.board-count{font-size:11px;color:#a18a96;text-align:center;margin-bottom:7px}@media(max-width:1100px){.layout{grid-template-columns:1fr 1fr}.center-panel{grid-column:1/-1;grid-row:1}.center-slots{grid-template-columns:repeat(6,minmax(0,1fr))}.upload-panel{position:static;grid-column:1/-1}}@media(max-width:580px){main{padding:8px}.layout{grid-template-columns:1fr}.center-panel,.upload-panel{grid-column:auto}.center-slots{grid-template-columns:repeat(3,minmax(0,1fr))}.slots{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{padding:12px}.avatar{width:57px}.center-slots .avatar{width:65px}.counts{justify-content:flex-start}}
+</style></head><body>
+<header><h1>🌸 BẢNG KỶ YẾU 🌸</h1><p>Thanh xuân của chúng ta — 53 gương mặt, một tập thể</p></header><main>
+<div class="toolbar"><span class="pill"><i class="dot red"></i>Chưa điền ảnh</span><span class="pill"><i class="dot green"></i>Đã có ảnh và tên</span><span class="pill" id="progressText">Đã hoàn thành: 0/53</span><span class="pill" id="syncState">Đang kết nối...</span></div>
+<section class="counts"><b style="font-size:13px">Chỉnh số ô mỗi bảng:</b><label class="count-control">Bên trái <input id="leftCount" type="number" min="0" max="53" value="23"></label><label class="count-control">Ở giữa <input id="centerCount" type="number" min="0" max="53" value="6"></label><label class="count-control">Bên phải <input id="rightCount" type="number" min="0" max="53" value="24"></label><button class="action" id="applyCounts">Áp dụng (tổng 53 ô)</button></section>
+<div class="layout">
+<section class="panel"><h2>Thành viên lớp</h2><p class="sub" id="leftSub">Bảng bên trái</p><div class="board" id="leftBoard" data-group="left"><div class="slots" id="leftSlots"></div></div></section>
+<section class="panel center-panel"><h2>Khoảnh khắc tuổi thơ</h2><p class="sub" id="centerSub">Bảng ở giữa</p><div class="board" id="centerBoard" data-group="center"><div class="center-slots" id="centerSlots"></div></div></section>
+<section class="panel"><h2>Thành viên lớp</h2><p class="sub" id="rightSub">Bảng bên phải</p><div class="board" id="rightBoard" data-group="right"><div class="slots" id="rightSlots"></div></div></section>
+<aside class="panel upload-panel"><h2>📷 Góc đính kèm ảnh</h2><p>Chọn vị trí, nhập PIN 4 số để giữ chỗ. Chỉ người giữ vị trí mới được lưu, sửa hoặc xóa. Bạn có thể kéo ô sang bảng khác.</p><label class="drop" for="photoInput">＋ Chọn ảnh từ thiết bị</label><input id="photoInput" type="file" accept="image/*" hidden><img id="preview" class="preview" alt="Ảnh xem trước"><label class="field" for="personName">Tên của bạn</label><input id="personName" type="text" maxlength="40" placeholder="Ví dụ: Nguyễn Văn A">
+<label class="field" for="pinCode">Mã PIN riêng (4 chữ số)</label><input id="pinCode" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••">
+<button class="action" id="claimBtn" type="button" style="width:100%;margin-top:8px;background:#b87998">Giữ chỗ / Mở khóa bằng PIN</button>
+<label class="field" for="position">Chọn vị trí</label><select id="position"></select><div class="actions"><button class="action" id="saveBtn" style="flex:1">Lưu vào bảng</button><button class="action clear" id="clearBtn">Xóa</button></div><div class="status" id="status">Dữ liệu được lưu trên trình duyệt của thiết bị này.</div><div class="progress"><div id="progressBar"></div></div></aside>
+</div><p class="hint">Kéo thả ô tròn giữa các bảng để sắp xếp lại. Trên điện thoại, chọn ô rồi dùng danh sách vị trí để chuyển bảng.</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://irkepljfomzsaqfdktbb.supabase.co';
+const SUPABASE_KEY='sb_publishable_pQWJCK6NweeJxZWJVXgfdg_LKqNDIu_';
+const BUCKET='ky-yeu-photos';
+const $=id=>document.getElementById(id);
+const groupNames={left:'Bên trái',center:'Ở giữa',right:'Bên phải'};
+let slots=[],selectedFile=null,activeId=null,dragId=null,nextId=54,applyingRemote=false,lastRemoteState='',pollHandle=null,claimedSlots=new Set();
+const OWNER_TOKEN_KEY='kyyeu_owner_token_v1';
+let ownerToken=localStorage.getItem(OWNER_TOKEN_KEY);if(!ownerToken){ownerToken=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());localStorage.setItem(OWNER_TOKEN_KEY,ownerToken);}
+async function hashPin(pin){const bytes=new TextEncoder().encode(pin);const digest=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');}
+function isClaimed(id){return claimedSlots.has(id);}
+function setStatus(t){$('status').textContent=t}
+function setSync(t){$('syncState').textContent=t}
+function makeSlots(){
+  slots=Array.from({length:53},(_,i)=>({id:'slot-'+(i+1),group:i<23?'left':i<29?'center':'right',data:{}}));
+  nextId=54;
+}
+function slotNumber(s){return Number(String(s.id).replace('slot-',''))||0}
+function ordered(){return [...slots].sort((a,b)=>slotNumber(a)-slotNumber(b))}
+function countGroup(g){return slots.filter(s=>s.group===g).length}
+function render(){
+  const map={left:$('leftSlots'),center:$('centerSlots'),right:$('rightSlots')};
+  Object.values(map).forEach(x=>x.innerHTML='');
+  ordered().forEach(s=>{
+    const btn=document.createElement('button');
+    btn.className='slot'+(s.data?.name&&s.data?.image?' filled':'');
+    btn.type='button';btn.draggable=true;btn.dataset.id=s.id;
+    btn.title=`Ô số ${slotNumber(s)} · Nhấn để chỉnh sửa hoặc kéo sang bảng khác`;
+    const av=document.createElement('span');av.className='avatar';
+    if(s.data?.image){const im=document.createElement('img');im.src=s.data.image;im.alt=s.data.name||'Ảnh thành viên';av.append(im)}
+    else av.textContent='＋';
+    const nm=document.createElement('span');nm.className='slot-name';nm.textContent=s.data?.name||'Chưa có tên';
+    const no=document.createElement('span');no.className='slot-number';no.textContent=String(slotNumber(s));
+    btn.append(av,nm,no);
+    btn.addEventListener('click',()=>selectSlot(s.id));
+    btn.addEventListener('dragstart',e=>{dragId=s.id;e.dataTransfer.setData('text/plain',s.id);e.dataTransfer.effectAllowed='move'});
+    btn.addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('.board').forEach(b=>b.classList.remove('dragover'))});
+    map[s.group].append(btn);
+  });
+  ['left','center','right'].forEach(g=>{$(g+'Sub').textContent=`${groupNames[g]} · ${countGroup(g)} ô`});
+  $('leftCount').value=countGroup('left');$('centerCount').value=countGroup('center');$('rightCount').value=countGroup('right');
+  const done=slots.filter(s=>s.data?.name&&s.data?.image).length;
+  $('progressText').textContent=`Đã hoàn thành: ${done}/53`;
+  $('progressBar').style.width=(done/53*100)+'%';
+  fillPosition();
+}
+function fillPosition(){
+  const sel=$('position'),old=activeId;sel.innerHTML='';
+  ['left','center','right'].forEach(g=>{
+    const og=document.createElement('optgroup');og.label=groupNames[g];
+    ordered().filter(s=>s.group===g).forEach(s=>{
+      const o=document.createElement('option');o.value=s.id;o.textContent=`Ô số ${slotNumber(s)}`;og.append(o);
+    });sel.append(og);
+  });
+  if(slots.some(s=>s.id===old))sel.value=old;else if(sel.options.length)sel.selectedIndex=0;
+}
+function selectSlot(id){
+  activeId=id;const s=slots.find(x=>x.id===id);if(!s)return;
+  $('position').value=id;$('personName').value=s.data?.name||'';
+  selectedFile=null;$('photoInput').value='';
+  if(s.data?.image){$('preview').src=s.data.image;$('preview').style.display='block'}
+  else{$('preview').removeAttribute('src');$('preview').style.display='none'}
+  setStatus(`Đang chọn ô số ${slotNumber(s)} · ${groupNames[s.group]}. ${isClaimed(id)?'Bạn đã giữ chỗ trên thiết bị này.':'Nhập PIN 4 số rồi nhấn “Giữ chỗ” trước khi lưu ảnh và tên.'}`);
+}
+function cleanState(){return {slots:ordered().map(s=>({id:s.id,group:s.group,data:s.data||{}})),nextId:54}}
+let supabaseClient=null;
+function showError(prefix,error){
+  const msg=error?.message||error?.details||error?.hint||String(error||'Không rõ nguyên nhân');
+  setSync('Chưa đồng bộ');setStatus(prefix+' '+msg);
+  console.error(prefix,error);
+}
+async function persist(){
+  if(applyingRemote||!supabaseClient)return false;
+  setSync('Đang lưu lên máy chủ...');
+  const state=cleanState();
+  const {error}=await supabaseClient.from('ky_yeu_board').upsert(
+    {id:1,state,updated_at:new Date().toISOString()},
+    {onConflict:'id'}
+  );
+  if(error){showError('Không lưu được lên Supabase:',error);return false}
+  lastRemoteState=JSON.stringify(state);setSync('Đã đồng bộ ✓');return true;
+}
+async function loadRemote(){
+  setSync('Đang kết nối Supabase...');
+  const {data,error}=await supabaseClient.from('ky_yeu_board').select('state').eq('id',1).maybeSingle();
+  if(error){showError('Không đọc được bảng ky_yeu_board:',error);return}
+  if(data?.state?.slots?.length===53){
+    slots=data.state.slots.map((s,i)=>({id:s.id||'slot-'+(i+1),group:s.group||'left',data:s.data||{}}));
+    nextId=54;lastRemoteState=JSON.stringify(cleanState());
+    render();if(!activeId||!slots.some(s=>s.id===activeId))activeId='slot-1';
+    selectSlot(activeId);setSync('Đã đồng bộ ✓');
+  }else{
+    makeSlots();render();selectSlot('slot-1');
+    const ok=await persist();
+    if(ok)setStatus('Bảng 53 ô đã được tạo trên máy chủ chung. Các bạn có thể cùng truy cập.');
+  }
+}
+async function uploadPhoto(file){
+  const ext=(file.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'').toLowerCase();
+  const path=`${crypto.randomUUID()}.${ext}`;
+  const {error}=await supabaseClient.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});
+  if(error)throw error;
+  const {data}=supabaseClient.storage.from(BUCKET).getPublicUrl(path);
+  return data.publicUrl;
+}
+function applyIncoming(state){
+  if(!state?.slots||state.slots.length!==53)return;
+  const normalized=state.slots.map((s,i)=>({id:s.id||'slot-'+(i+1),group:s.group||'left',data:s.data||{}}));
+  applyingRemote=true;slots=normalized;lastRemoteState=JSON.stringify(cleanState());
+  render();if(activeId&&slots.some(s=>s.id===activeId))selectSlot(activeId);
+  applyingRemote=false;setSync('Đã đồng bộ ✓');
+}
+async function checkRemote(){
+  if(!supabaseClient||document.hidden)return;
+  const {data,error}=await supabaseClient.from('ky_yeu_board').select('state').eq('id',1).maybeSingle();
+  if(error){showError('Lỗi kiểm tra đồng bộ:',error);return}
+  if(data?.state){
+    const incoming=JSON.stringify(data.state);
+    if(incoming!==lastRemoteState)applyIncoming(data.state);
+  }
+}
+makeSlots();render();selectSlot('slot-1');
+if(!window.supabase?.createClient){
+  setSync('Không tải được thư viện Supabase');
+  setStatus('Không thể kết nối thư viện Supabase. Hãy kiểm tra mạng hoặc thử tải lại trang.');
+}else{
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+    realtime:{params:{eventsPerSecond:10}}
+  });
+  $('position').addEventListener('change',e=>selectSlot(e.target.value));
+  $('photoInput').addEventListener('change',e=>{
+    const f=e.target.files[0];if(!f)return;
+    if(!f.type.startsWith('image/'))return setStatus('Vui lòng chọn tệp hình ảnh.');
+    selectedFile=f;const r=new FileReader();
+    r.onload=()=>{$('preview').src=r.result;$('preview').style.display='block';setStatus('Đã chọn ảnh. Nhấn Lưu vào bảng để tải ảnh lên máy chủ chung.')};
+    r.readAsDataURL(f);
+  });
+
+  $('claimBtn').addEventListener('click',async()=>{
+    const id=$('position').value, s=slots.find(x=>x.id===id), pin=$('pinCode').value.trim();
+    if(!s)return;
+    if(!/^\d{4}$/.test(pin)){setStatus('Mã PIN phải gồm đúng 4 chữ số.');return}
+    if(!supabaseClient)return setStatus('Chưa kết nối được Supabase.');
+    $('claimBtn').disabled=true;
+    try{
+      const pinHash=await hashPin(pin);
+      const {data,error}=await supabaseClient.rpc('claim_ky_yeu_slot',{
+        p_slot_no:slotNumber(s),p_owner_token:ownerToken,p_pin_hash:pinHash
+      });
+      if(error)throw error;
+      if(data==='busy'){setStatus('Ô này đang được bạn khác giữ. Vui lòng chọn vị trí khác nhé!');return}
+      if(data==='occupied'){setStatus('Ô này đã có chủ từ trước. Chỉ chủ ô mới có thể mở bằng PIN đã đặt.');return}
+      if(data==='claimed'){
+        claimedSlots.add(id);
+        setStatus(`Đã giữ/mở khóa ô số ${slotNumber(s)}. Hãy thêm ảnh và tên rồi nhấn Lưu vào bảng.`);
+      }else{setStatus('Không thể giữ vị trí. Vui lòng thử lại.')}
+    }catch(e){showError('Không giữ được vị trí:',e)}
+    finally{$('claimBtn').disabled=false}
+  });
+
+  $('saveBtn').addEventListener('click',async()=>{
+    const id=$('position').value,s=slots.find(x=>x.id===id),name=$('personName').value.trim();
+    if(!s||!name||(!selectedFile&&!s.data?.image))return setStatus('Bạn cần có cả ảnh và tên trước khi lưu nhé.');
+    if(!isClaimed(id))return setStatus('Bạn cần nhập PIN 4 số và giữ chỗ trước khi lưu.');
+    $('saveBtn').disabled=true;
+    try{
+      let image=s.data?.image||'';if(selectedFile){setStatus('Đang tải ảnh lên kho chung...');image=await uploadPhoto(selectedFile)}
+      s.data={name,image};render();selectSlot(id);
+      const ok=await persist();
+      if(ok)setStatus(`Đã lưu ô số ${slotNumber(s)}. Các thiết bị khác sẽ nhận cập nhật.`);
+    }catch(e){showError('Không tải được ảnh. Kiểm tra Storage bucket "'+BUCKET+'":',e)}
+    finally{$('saveBtn').disabled=false}
+  });
+  $('clearBtn').addEventListener('click',async()=>{
+    const s=slots.find(x=>x.id===$('position').value);if(!s)return;
+    if(!isClaimed(s.id))return setStatus('Chỉ chủ vị trí mới được xóa. Hãy nhập PIN 4 số để mở khóa trước.');
+    s.data={};selectedFile=null;$('personName').value='';$('photoInput').value='';
+    $('preview').removeAttribute('src');$('preview').style.display='none';
+    render();selectSlot(s.id);const ok=await persist();
+    if(ok){
+      const {error}=await supabaseClient.rpc('release_ky_yeu_slot',{p_slot_no:slotNumber(s),p_owner_token:ownerToken});
+      if(error){showError('Đã xóa dữ liệu nhưng chưa mở khóa được vị trí:',error);return}
+      claimedSlots.delete(s.id);
+      setStatus(`Đã xóa và mở khóa ô số ${slotNumber(s)} cho bạn khác.`);
+    }
+  });
+  document.querySelectorAll('.board').forEach(board=>{
+    board.addEventListener('dragover',e=>{e.preventDefault();board.classList.add('dragover')});
+    board.addEventListener('dragleave',()=>board.classList.remove('dragover'));
+    board.addEventListener('drop',async e=>{
+      e.preventDefault();board.classList.remove('dragover');
+      const id=e.dataTransfer.getData('text/plain')||dragId,s=slots.find(x=>x.id===id),target=board.dataset.group;
+      if(!s||s.group===target)return;
+      s.group=target;render();selectSlot(id);const ok=await persist();
+      if(ok)setStatus(`Đã chuyển ô số ${slotNumber(s)} sang ${groupNames[target]}.`);
+    });
+  });
+  $('applyCounts').addEventListener('click',async()=>{
+    const vals={left:Number($('leftCount').value),center:Number($('centerCount').value),right:Number($('rightCount').value)};
+    const sum=vals.left+vals.center+vals.right;
+    if(Object.values(vals).some(v=>!Number.isInteger(v)||v<0)||sum!==53){
+      setStatus(`Tổng số ô phải đúng 53. Hiện tại bạn đang nhập ${sum} ô.`);return;
+    }
+    let i=0;['left','center','right'].forEach(g=>{for(let n=0;n<vals[g];n++)slots[i++].group=g});
+    render();const ok=await persist();if(ok)setStatus('Đã cập nhật số lượng từng bảng và đồng bộ cho cả lớp.');
+  });
+  loadRemote().then(()=>{
+    supabaseClient.channel('kyyeu-live-v2')
+      .on('postgres_changes',{event:'*',schema:'public',table:'ky_yeu_board',filter:'id=eq.1'},payload=>{
+        if(payload.new?.state)applyIncoming(payload.new.state);
+      }).subscribe(status=>{
+        if(status==='SUBSCRIBED')setSync('Đang trực tuyến ✓');
+        else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setSync('Đang thử kết nối lại...');
+      });
+    pollHandle=setInterval(checkRemote,5000);
+  });
+}
+</script></body></html>
